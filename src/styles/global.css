@@ -1,0 +1,453 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #07070f;
+  --neon: #00ffaa;
+  --neon2: #ff00aa;
+  --text: #e8e8f0;
+  --muted: #8888aa;
+  --panel: #12121f;
+  --border: rgba(0, 255, 170, 0.2);
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.app-root, .screen-layer {
+  width: 100%;
+  height: 100%;
+}
+
+.btn-primary {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  background: var(--neon);
+  color: #001a12;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.btn-primary.btn-lg {
+  padding: 0.9rem 2rem;
+  font-size: 0.95rem;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--muted);
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-family: inherit;
+}
+
+.btn-ghost:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+}
+
+/* ── Title ── */
+.title-screen {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.title-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.title-logo.glitch {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 7vw, 3rem);
+  color: var(--neon);
+  --glitch-bg: var(--bg);
+  cursor: default;
+  white-space: nowrap;
+}
+
+.title-logo.glitch::before,
+.title-logo.glitch::after {
+  color: var(--neon);
+}
+
+.title-tagline {
+  color: var(--muted);
+  font-size: 0.85rem;
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+.title-hint {
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+/* ── Hub ── */
+.hub-screen {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hub-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 255, 170, 0.14), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 0, 170, 0.06), transparent 50%),
+    linear-gradient(180deg, #0c0c16 0%, var(--bg) 45%);
+}
+
+.hub-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 170, 0.5) 2px,
+    rgba(0, 255, 170, 0.5) 3px
+  );
+  animation: hub-scan 8s linear infinite;
+}
+
+@keyframes hub-scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(12px); }
+}
+
+.hub-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hub-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  color: var(--neon);
+}
+
+.hub-progress {
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.game-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.game-card {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 0.15rem 0.75rem;
+  align-items: center;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.game-card:hover {
+  border-color: rgba(0, 255, 170, 0.3);
+}
+
+.game-card.active {
+  border-color: var(--neon);
+  background: rgba(0, 255, 170, 0.06);
+}
+
+.game-card.done {
+  border-color: rgba(0, 255, 170, 0.35);
+}
+
+.game-card-num {
+  grid-row: 1 / 3;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  color: var(--neon);
+}
+
+.game-card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+}
+
+.game-card-glitch {
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.game-card-check {
+  grid-row: 1 / 3;
+  color: var(--neon);
+  font-size: 1.1rem;
+}
+
+.hub-detail {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.hub-detail p {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.hub-hint {
+  color: var(--text) !important;
+}
+
+.hub-hint strong {
+  color: var(--neon2);
+}
+
+/* ── Game ── */
+.game-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem;
+  gap: 0.5rem;
+}
+
+.game-bar {
+  width: min(640px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.game-bar-center {
+  text-align: center;
+}
+
+.game-bar-center h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.game-num {
+  font-size: 0.6rem;
+  color: var(--neon);
+  display: block;
+}
+
+.canvas-wrap {
+  width: min(640px, 100%);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  outline: none;
+}
+
+.canvas-wrap:focus-visible {
+  box-shadow: 0 0 0 2px rgba(0, 255, 170, 0.35);
+}
+
+.game-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+  background: var(--bg);
+}
+
+.game-tip {
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-align: center;
+  max-width: 640px;
+  line-height: 1.4;
+  padding: 0 0.5rem;
+}
+
+/* Touch */
+.touch-bar {
+  width: min(640px, 100%);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.touch-left {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 0.35rem;
+  max-width: 9rem;
+}
+
+.touch-left #t-up {
+  grid-column: 2;
+}
+
+.touch-left #t-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.touch-left #t-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.touch-left #t-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.touch-right {
+  display: flex;
+  gap: 0.35rem;
+  align-items: flex-end;
+}
+
+.touch-bar button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--neon);
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.touch-bar button:active {
+  background: rgba(0, 255, 170, 0.15);
+}
+
+/* Show on-screen controls on any touch device (phones AND iPads), hide for
+   mouse/desktop. iPads report a coarse pointer with no hover. */
+.touch-bar {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-bar {
+    display: flex;
+  }
+  .touch-bar button {
+    font-size: 0.95rem;
+    padding: 0.85rem 1.1rem;
+    min-width: 3rem;
+  }
+  .touch-left {
+    max-width: 11rem;
+  }
+}
+
+/* ── Win ── */
+.win-screen {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.win-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.win-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.win-logo.glitch {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  color: var(--neon);
+  --glitch-bg: var(--bg);
+}
+
+.win-inner p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

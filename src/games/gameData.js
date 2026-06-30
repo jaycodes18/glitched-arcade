@@ -1,0 +1,42 @@
+export const GAMES = [
+  {
+    id: 'gravity',
+    name: 'Gravity Gauntlet',
+    tag: '01',
+    glitch: 'Flip Gravity',
+    hint: 'SPACE flips gravity. Spikes AND open holes line both surfaces — flipping into a hole drops you into the void. Speed jumps up at every checkpoint.',
+    desc: 'An accelerating gauntlet of spikes and open-space holes. Flip between floor and ceiling — but a mistimed flip means the void.',
+  },
+  {
+    id: 'dash',
+    name: 'Neon Dash',
+    tag: '02',
+    glitch: 'Phase Clip',
+    hint: 'Jump short blocks. TALL walls can\'t be jumped — time G to phase through (the window is SHORT). A block lands right after each wall: phase, then jump instantly. Only 3 charges!',
+    desc: 'Geometry-Dash runner with unjumpable walls, a tight phase window, and trap blocks right after each wall.',
+  },
+  {
+    id: 'box',
+    name: 'The Box Room',
+    tag: '03',
+    glitch: 'Invisible Wall / Shrink',
+    hint: 'Three rooms. Clip the invisible LEFT wall, or shove the crate east into the too-small gap until it crushes down. (G peeks walls)',
+    desc: 'Three escalating puzzle rooms. Each needs the invisible-wall clip or the crate-crush glitch to escape.',
+  },
+  {
+    id: 'inverted',
+    name: 'Upside Dash',
+    tag: '04',
+    glitch: 'Inverted World',
+    hint: 'Same dash — jump blocks, G phases tall walls — but the screen is flipped VERTICALLY (top-to-bottom). Jump LOOKS like it drops you. Trust the glitch, not your eyes.',
+    desc: 'Neon Dash rendered vertically mirrored. Pressing jump appears to move you downward — your instincts will lie to you.',
+  },
+  {
+    id: 'neon',
+    name: 'Neon Overdrive',
+    tag: '05',
+    glitch: 'Time Slip',
+    hint: 'A/D switch lanes, SPACE jumps. TWO overload zones get too fast to react — press P to slow time (it has a cooldown!).',
+    desc: 'Three-lane runner with two brutal overload zones. Time your slow-mo to slip through each cluster.',
+  },
+];
